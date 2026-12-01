@@ -597,6 +597,7 @@
     .cp4-bit-btn:hover { transform: translateY(-2px); }
     .cp4-bit-btn.active { background: var(--pink); color: var(--dark); }
     .cp4-bit-stage { flex: 1; min-height: 260px; border: 6px solid var(--dark); border-radius: 32px; background: #fffaf5; box-shadow: 8px 8px 0 var(--pink); position: relative; overflow: hidden; }
+    .cp4-bit-stage .cp3-fish-mini.cp4-fish { width: 38px !important; height: 38px !important; bottom: 30px !important; }
     .cp4-bit-line { position: absolute; height: 3px; background: var(--dark); opacity: 0.35; transform-origin: 0 50%; border-radius: 999px; z-index: 1; }
     .cp4-bit-line.dashed { height: 0; background: transparent; border-top: 3px dashed var(--dark); opacity: 0.45; }
 
@@ -2483,6 +2484,7 @@
     function renderCP4BitStage(bits) {
       const stage = document.getElementById('cp4-bit-stage');
       if (!stage) return;
+      stage.classList.toggle('bits-4', bits === 4);
       const pts = bitStagePositions(bits);
       const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
       const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
@@ -2518,9 +2520,10 @@
       let nodesHtml = '';
       pts.forEach(p => {
         const { px, py } = posByIndex[p.i];
+        const fishClass = bits === 4 ? 'cp3-fish-mini cp4-fish' : 'cp3-fish-mini';
         nodesHtml += `<div class="cp3-mini-node ${isFarCopy(p.i, bits) ? 'far-copy' : ''}" style="left:${px}px; top:${py}px; transform:translate(-50%, -50%);">
           <img src="${bitCatSrc(p.i, bits)}" alt="state ${p.i}">
-          <img class="cp3-fish-mini" src="${bitFishSrc(p.i, bits)}" alt="fish ${p.i}">
+          <img class="${fishClass}" src="${bitFishSrc(p.i, bits)}" alt="fish ${p.i}">
         </div>`;
       });
       stage.innerHTML = linesHtml + nodesHtml;
